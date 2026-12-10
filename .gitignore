@@ -1,0 +1,10 @@
+# Dados privados dos alunos e painel local do professor (nunca enviar para o GitHub)
+private/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

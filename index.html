@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1B3B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IBADI 2026" />
+  <title>IBADI • Portal de Notas (2026)</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1B3B'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23F59E0B' stroke-width='2.5' stroke-opacity='0.7'/%3E%3Cpath d='M20 40V21a4 4 0 0 1 4-4h18a4 4 0 0 1 0 8h-2v19a4 4 0 0 1-4 4H20a4 4 0 0 1 0-8z' fill='none' stroke='%23FDE68A' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M25 25h11M25 31h11M25 37h7' stroke='%23F59E0B' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='17' r='3.5' fill='%2306B6D4'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografia Editorial & Moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="data/vault.js" defer></script>
+  <script src="js/crypto.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/data-store.js" defer></script>
+  <script src="js/card-generator.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Canvas leve para celebração (sem CDN externo) -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Moldura Responsiva Estilo App Mobile -->
+  <div class="app-shell">
+
+    <!-- Barra Superior Compacta -->
+    <header class="top-bar" id="topAppBar">
+      <div class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>IBADI • 2026</span>
+      </div>
+
+      <div class="top-actions">
+        <button
+          type="button"
+          id="musicToggleBtn"
+          class="audio-pill is-active"
+          aria-pressed="true"
+          title="Alternar música ambiente suave"
+        >
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="audio-pill-label" id="musicBtnLabel">Música</span>
+        </button>
+
+        <button
+          type="button"
+          id="sfxToggleBtn"
+          class="icon-pill is-active"
+          aria-pressed="true"
+          aria-label="Alternar efeitos sonoros"
+          title="Alternar efeitos sonoros"
+        >
+          <span id="sfxIcon" aria-hidden="true">🔊</span>
+        </button>
+
+        <button
+          type="button"
+          id="newConsultBtn"
+          class="icon-pill hidden"
+          aria-label="Sair e consultar outro aluno"
+          title="Nova consulta"
+        >
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- TELA 1: LOGIN DO ALUNO (ESTILO APP NATIVO)                          -->
+    <!-- =================================================================== -->
+    <main id="loginView" class="view view-login">
+      <!-- Cabeçalho Geométrico + Ondas Líquidas 60 FPS -->
+      <div class="hero-mosaic">
+        <svg class="mosaic-svg" viewBox="0 0 460 210" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#091530" />
+              <stop offset="55%" stop-color="#122854" />
+              <stop offset="100%" stop-color="#0B3554" />
+            </linearGradient>
+          </defs>
+          <rect width="460" height="210" fill="url(#heroGrad)" />
+          <!-- Padrão Geométrico Inspirado na Referência 2 -->
+          <polygon points="0,0 92,0 0,92" fill="#0891B2" opacity="0.28" />
+          <polygon points="92,0 164,0 92,72" fill="#F59E0B" opacity="0.22" />
+          <circle cx="48" cy="48" r="24" fill="#06B6D4" opacity="0.16" />
+          <polygon points="368,0 460,0 460,92" fill="#F59E0B" opacity="0.26" />
+          <polygon points="318,0 368,0 368,54" fill="#06B6D4" opacity="0.25" />
+          <circle cx="412" cy="116" r="38" fill="#1D4ED8" opacity="0.24" />
+          <rect x="332" y="88" width="44" height="44" rx="10" fill="#F59E0B" opacity="0.12" />
+          <rect x="20" y="102" width="38" height="38" rx="19" fill="#FDE68A" opacity="0.12" />
+        </svg>
+
+        <div class="hero-mosaic-content">
+          <div class="hero-emblem" aria-hidden="true">
+            <svg class="hero-emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="scrollHalo" cx="50%" cy="48%" r="50%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.34" />
+                  <stop offset="62%" stop-color="#F59E0B" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="scrollStroke" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE68A" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="31" r="28" fill="url(#scrollHalo)" />
+              <circle cx="32" cy="31" r="23" stroke="#FDE68A" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3" />
+              <path d="M32 5V10M15 12.5L18.5 16M49 12.5L45.5 16" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.78" />
+              <path d="M19 40V20A4 4 0 0 1 23 16H43A4 4 0 0 1 43 24H41V44A4 4 0 0 1 37 48H19A4 4 0 0 1 19 40Z" fill="rgba(11, 27, 59, 0.55)" stroke="url(#scrollStroke)" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M41 16V24M19 40H35A3 3 0 0 1 38 43A3 3 0 0 1 35 46" stroke="#FDE68A" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.85" />
+              <path d="M24 23.5H36M24 28.5H36M24 33.5H31" stroke="#FDE68A" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.88" />
+              <circle cx="35.5" cy="33.5" r="1.6" fill="#67E8F9" />
+            </svg>
+          </div>
+          <span class="hero-badge">✦ Seminário Teológico IBADI</span>
+          <h1 id="headerMainTitle" class="hero-title">
+            Bibliologia: Manuscritos de Qumran
+          </h1>
+          <p id="headerSubTitle" class="hero-sub">
+            Trabalho de Pesquisa • Prof. Pb. Fabiano Rodrigues
+          </p>
+        </div>
+
+        <!-- Ondas Líquidas em Movimento Contínuo (60 FPS GPU) -->
+        <div class="liquid-waves-wrap" aria-hidden="true">
+          <svg class="wave-track wave-back" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path
+              d="M0,48 C150,96 300,0 450,48 C600,96 750,0 900,48 C1050,96 1125,48 1200,48 L1200,120 L0,120 Z"
+              fill="rgba(244, 247, 251, 0.32)"
+            />
+          </svg>
+          <svg class="wave-track wave-mid" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path
+              d="M0,62 C180,14 340,98 600,56 C860,14 1020,98 1200,56 L1200,120 L0,120 Z"
+              fill="rgba(244, 247, 251, 0.56)"
+            />
+          </svg>
+          <svg class="wave-track wave-front" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path
+              d="M0,68 C200,24 400,102 600,64 C800,24 1000,102 1200,64 L1200,120 L0,120 Z"
+              fill="#F4F7FB"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Corpo Branco Limpo do Formulário -->
+      <div class="sheet-body">
+        <div class="login-card">
+          <div class="login-card-head">
+            <h2>Consultar Boletim</h2>
+            <p>Escolha a disciplina e informe seus dados individuais.</p>
+          </div>
+
+          <!-- Seletor Segmentado de Disciplina -->
+          <div class="segmented-control" role="tablist" aria-label="Escolha a disciplina">
+            <span class="segmented-thumb" id="segmentedThumb" aria-hidden="true"></span>
+            <button
+              type="button"
+              role="tab"
+              id="envBtnBibliologia"
+              class="segmented-btn is-selected"
+              aria-selected="true"
+              data-env="bibliologia"
+            >
+              <span class="seg-icon" aria-hidden="true">📜</span>
+              <span class="seg-text">
+                <strong>Bibliologia</strong>
+                <small>Manuscritos de Qumran</small>
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="envBtnHistoricos"
+              class="segmented-btn"
+              aria-selected="false"
+              data-env="historicos"
+            >
+              <span class="seg-icon" aria-hidden="true">🏛️</span>
+              <span class="seg-text">
+                <strong>Livros Históricos</strong>
+                <small>Avaliação Geral</small>
+              </span>
+            </button>
+          </div>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="field-group">
+              <label for="nameInput" class="field-label">Seu Nome</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="nameInput"
+                  class="text-input"
+                  autocomplete="name"
+                  placeholder="Digite seu primeiro nome ou nome completo"
+                />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="pin-label-row">
+                <span class="field-label">PIN Individual (4 dígitos)</span>
+                <button
+                  type="button"
+                  id="togglePinVisBtn"
+                  class="pin-eye-btn"
+                  aria-pressed="false"
+                  aria-label="Mostrar dígitos do PIN"
+                >
+                  <span id="pinEyeIcon" aria-hidden="true">👁️</span>
+                  <span id="pinEyeLabel">Mostrar</span>
+                </button>
+              </div>
+
+              <div class="pin-grid" id="pinGroup">
+                <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pin-box" aria-label="Dígito 1 do PIN" />
+                <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pin-box" aria-label="Dígito 2 do PIN" />
+                <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pin-box" aria-label="Dígito 3 do PIN" />
+                <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pin-box" aria-label="Dígito 4 do PIN" />
+              </div>
+            </div>
+
+            <!-- Mensagem de Erro Acessível -->
+            <div
+              id="loginErrorBox"
+              class="error-banner hidden"
+              role="alert"
+              aria-live="polite"
+            >
+              <span class="error-icon" aria-hidden="true">🔒</span>
+              <span id="loginErrorMsg">Nome ou PIN inválido.</span>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="primary-cta">
+              <span class="cta-text">Ver Minha Nota e Parecer</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p class="privacy-note">
+            🔐 Acesso privado: seus dados são validados localmente apenas com o seu PIN.
+          </p>
+        </div>
+
+        <footer class="login-footer">
+          Seminário Teológico IBADI • Curso Básico em Teologia (2026)
+        </footer>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- TELA 2: DASHBOARD DO ALUNO (ESTILO BENTO MOBILE)                    -->
+    <!-- =================================================================== -->
+    <section id="resultView" class="view view-result hidden" aria-live="polite">
+      <!-- Topo Escuro com Onda Suave -->
+      <div class="result-top-wave">
+        <div class="result-greeting-bar">
+          <div class="greeting-text">
+            <span class="greeting-kicker" id="resDisciplinePill">Bibliologia • Qumran</span>
+            <h2 class="greeting-hello" id="resGreetingHello">Olá!</h2>
+            <p class="greeting-fullname" id="resStudentName">Nome do Aluno</p>
+          </div>
+          <div class="greeting-date-chip" id="resDeliveryDate">
+            Situação: Concluído
+          </div>
+        </div>
+
+        <svg class="result-wave-svg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0,38 C240,86 480,0 720,42 C960,84 1080,26 1200,38 L1200,90 L0,90 Z"
+            fill="#F4F7FB"
+          />
+        </svg>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Cartão Hero da Nota com Orbe Líquido -->
+        <article class="bento-card hero-score-card" id="resultCard">
+          <div class="status-pill-row">
+            <span class="status-pill tier-excellence" id="statusBadge">
+              <span id="statusBadgeIcon" aria-hidden="true">🏅</span>
+              <span id="statusBadgeText">APROVADO(A) COM EXCELÊNCIA</span>
+            </span>
+          </div>
+
+          <p class="hero-score-caption" id="resHeroCaption">
+            Parabéns pela sua dedicação no estudo das Escrituras!
+          </p>
+
+          <!-- Orbe Circular com Ondas SVG Animadas -->
+          <div class="score-orb-shell">
+            <div class="liquid-score-orb" id="liquidScoreOrb">
+              <div class="orb-wave-layer orb-wave-back" id="waveLayer1">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M0,26 C66,52 134,0 200,26 C266,52 334,0 400,26 L400,160 L0,160 Z"
+                    fill="rgba(6, 182, 212, 0.36)"
+                  />
+                </svg>
+              </div>
+              <div class="orb-wave-layer orb-wave-front" id="waveLayer2">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M0,30 C66,4 134,56 200,30 C266,4 334,56 400,30 L400,160 L0,160 Z"
+                    fill="rgba(245, 158, 11, 0.44)"
+                  />
+                </svg>
+              </div>
+
+              <div class="orb-readout">
+                <span class="orb-label" id="orbTopLabel">Nota Final</span>
+                <span class="orb-value" id="resScoreAnimated">0,0</span>
+                <span class="orb-sub" id="orbBottomLabel">de 10,0 pts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cross-summary-hint" id="crossSummaryHint" aria-live="polite">
+            <div class="cross-summary-top">
+              <span class="cross-summary-badge" id="crossSummaryBadge">
+                <span class="cross-summary-dot" aria-hidden="true"></span>
+                <span id="crossSummaryTitle">0/2 disciplinas concluídas</span>
+              </span>
+              <span class="cross-summary-other" id="crossSummaryOther"></span>
+            </div>
+            <div class="cross-progress-track" aria-hidden="true">
+              <div class="cross-progress-fill" id="crossProgressFill"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento Grid de Métricas Visuais -->
+        <section aria-label="Detalhamento da avaliação">
+          <h3 class="section-heading">Detalhamento por Critério</h3>
+          <div id="metricsGrid" class="bento-metrics-grid"></div>
+        </section>
+
+        <!-- Parecer do Professor -->
+        <article class="bento-card feedback-card">
+          <div class="feedback-accent" aria-hidden="true"></div>
+          <div class="feedback-inner">
+            <div class="feedback-head">
+              <span class="feedback-icon" aria-hidden="true">📜</span>
+              <h3>Parecer do Professor</h3>
+            </div>
+            <p id="resFeedback" class="feedback-body"></p>
+            <div class="feedback-sign">
+              <span>Avaliado por</span>
+              <strong>Prof. Pb. Fabiano Rodrigues</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Versículo Bíblico -->
+        <article class="verse-card">
+          <p id="resVerseText" class="verse-text"></p>
+          <span id="resVerseRef" class="verse-ref"></span>
+        </article>
+      </div>
+
+      <!-- Barra de Navegação Flutuante Inferior (Estilo App Mobile) -->
+      <nav class="bottom-dock" id="bottomDock" aria-label="Navegação do boletim">
+        <button
+          type="button"
+          id="dockTabBib"
+          class="dock-btn is-active"
+          data-env="bibliologia"
+        >
+          <span class="dock-icon-wrap">
+            <span aria-hidden="true">📜</span>
+            <span class="dock-dot" id="dotBib"></span>
+          </span>
+          <span class="dock-label">Bibliologia</span>
+        </button>
+
+        <button
+          type="button"
+          id="dockTabHist"
+          class="dock-btn"
+          data-env="historicos"
+        >
+          <span class="dock-icon-wrap">
+            <span aria-hidden="true">🏛️</span>
+            <span class="dock-dot" id="dotHist"></span>
+          </span>
+          <span class="dock-label">Históricos</span>
+        </button>
+
+        <button
+          type="button"
+          id="dockTabCard"
+          class="dock-btn dock-btn-card"
+        >
+          <span class="dock-icon-wrap">
+            <span aria-hidden="true">🖼️</span>
+          </span>
+          <span class="dock-label">Cartão JPG</span>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL / BOTTOM SHEET DO CARTÃO OFICIAL EM JPG (WHATSAPP-FRIENDLY)   -->
+  <!-- =================================================================== -->
+  <div
+    id="cardModal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cardModalTitle"
+  >
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="cardModalTitle">Cartão Oficial IBADI</h3>
+          <p>Pronto para salvar na galeria ou compartilhar</p>
+        </div>
+        <button
+          type="button"
+          id="closeCardModalBtn"
+          class="modal-close-btn"
+          aria-label="Fechar visualização do cartão"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-preview-wrap">
+        <div id="cardLoadingState" class="card-loading">
+          Gerando cartão em alta resolução...
+        </div>
+        <img
+          id="cardPreviewImg"
+          class="card-preview-img hidden"
+          alt="Prévia do Cartão Oficial de Notas IBADI"
+        />
+      </div>
+
+      <p class="whatsapp-tip">
+        💡 No WhatsApp ou celular, você também pode <strong>pressionar e segurar</strong> a imagem acima para salvar direto na Galeria.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="modalDownloadBtn" class="primary-cta modal-cta">
+          <span>⬇️ Baixar Imagem (JPG)</span>
+        </button>
+        <button type="button" id="modalShareBtn" class="secondary-cta hidden">
+          <span>📤 Compartilhar</span>
+        </button>
+      </div>
+
+      <p id="cardStatusMsg" class="card-status-msg hidden" aria-live="polite"></p>
+    </div>
+  </div>
+</body>
+</html>
