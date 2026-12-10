@@ -238,8 +238,8 @@
       return {
         cls: 'tier-pending',
         icon: '⏳',
-        label: 'AGUARDANDO ENVIO',
-        caption: 'Registro acadêmico localizado no portal do IBADI.',
+        label: 'PENDENTE NESTA TURMA',
+        caption: 'Sem nota lançada com o Prof. Pb. Fabiano Rodrigues nesta disciplina.',
         celebrate: false
       };
     }
@@ -313,11 +313,15 @@
     const w2 = document.getElementById('waveLayer2');
 
     orb.classList.toggle('is-pending', record.pending);
+    const pendingNoticeBox = document.getElementById('pendingNoticeBox');
+    if (pendingNoticeBox) {
+      pendingNoticeBox.classList.toggle('hidden', !record.pending);
+    }
 
     if (record.pending) {
       orbTopLabel.textContent = 'Situação';
       scoreEl.textContent = '—';
-      orbBottomLabel.textContent = 'aguardando envio';
+      orbBottomLabel.textContent = 'sem registro aqui';
       w1.style.top = '100%';
       w2.style.top = '100%';
     } else {
@@ -356,7 +360,7 @@
     }
     if (crossOther) {
       crossOther.textContent = otherRec.pending
-        ? `${otherDisc.shortTitle}: aguardando`
+        ? `${otherDisc.shortTitle}: pendente nesta turma`
         : `${otherDisc.shortTitle}: nota ${otherRec.nota}`;
     }
     if (crossFill) {

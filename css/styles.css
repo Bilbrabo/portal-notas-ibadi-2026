@@ -963,6 +963,51 @@ body {
   font-weight: 500;
 }
 
+.pending-notice-box {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 8px 0 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.pending-notice-icon {
+  font-size: 16px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.pending-notice-text strong {
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.pending-notice-text p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.pending-notice-text p strong {
+  color: #0f172a;
+  display: inline;
+  font-size: inherit;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0;
+}
+
 .cross-summary-hint {
   margin: 12px 0 0;
   padding: 10px 13px;
